@@ -19,6 +19,16 @@ def agregar_usuario():
 def buscar_usuario(nombre_a_buscar):
     # Revisar si 'nombre_a_buscar' esta en lista_usuarios.
     # mostrar con print si se encontró o no.
+    for i in lista_usuarios:
+        if i == nombre_a_buscar:
+            usuario_encontrado = True
+            break
+        else:
+            usuario_encontrado = False
+    if usuario_encontrado == True:
+        print("El usuario ha sido encontrado en la lista\n")
+    else:
+        print("El usuario no ha sido encontrado en la lista\n")
     pass
 
 
