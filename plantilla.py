@@ -11,9 +11,16 @@ print("La consigna es terminar el programa que permite manejar una base de datos
 #les dejo las definiciones listas para que ustedes las completen
 
 def agregar_usuario():
-    #aqui va la logica de agregar un usuario
-    #recordatorio: pedimos datos con input() y agregamos con .append()
-    pass
+    print("Deseas crear un usuario?")
+    seleccion = int(input("1 :si  2:no  "))
+
+    if seleccion == 1:
+        nombre = input(" Ingrese su usuario: ")
+    else:
+        print("Cancelando operacion...")
+
+    lista_usuarios.append(nombre) #MUY BIEN 
+    print(f"Usuarios creados {nombre}")
 
 
 def buscar_usuario(nombre_a_buscar):
@@ -23,9 +30,19 @@ def buscar_usuario(nombre_a_buscar):
 
 
 def eliminar_usuario(nombre_a_eliminar):
-    # Revisar si 'nombre_a_eliminar' esta en la lista
-    # Si está, borrarlo con .remove(). Si no, avisar que no existe
-    pass
+    for variable_nombre in lista_usuarios:
+        if variable_nombre == nombre_a_eliminar:
+            persona_encontrada_eliminar = True
+            break
+        else:
+            persona_encontrada_eliminar = False
+        #aqui ya sabemos si encontramos o no al usuario
+    if persona_encontrada_eliminar == True:
+        print("usuario eliminado con exito")
+        lista_usuarios.remove(nombre_a_eliminar)
+    else:
+        print("NO SE ENCONTRO A LA PERSONA")
+            
 
 #- aqui va la funcion de mostrar lista
 
@@ -34,7 +51,7 @@ def eliminar_usuario(nombre_a_eliminar):
 
 #Les dejo ya listo un poco del codigo avanzado para que nos sirva de plantilla
 #LISTA INICIALIZADA:
-lista_usuarios = [] #empieza vacia y recordemos que la vamos a llenar con nombres (strings)
+lista_usuarios = ["marcos", "damian", "alessandro"] #empieza vacia y recordemos que la vamos a llenar con nombres (strings)
 
 
 opcion = 0 #inicializo la opcion en cero
@@ -57,13 +74,12 @@ while opcion != 5:
             #en este caso la funcion la vamos a utilizar con un PARAMETRO, para que solamente tenga que buscar en la lista sin pedir inputs
             buscar_usuario(persona_a_buscar)
         case 3:
-            persona_a_buscar = input("Ingrese el nombre a eliminar: ")
-            print("AQUI VA LA FUNCION DE eliminar un usuario")
-            #lo mismo que en el caso 2, la funcion recibe un parametro "persona_a_buscar" y deberemos revisar si el nombre existe en la lista
-            eliminar_usuario(persona_a_buscar)
+            #aqui pedimos el nombre
+            persona_a_eliminar = input("Que usuario desea eliminar ")
+            # #lo mismo que en el caso 2, la funcion recibe un parametro "persona_a_buscar" y deberemos revisar si el nombre existe en la lista
+            eliminar_usuario(persona_a_eliminar)
         case 4:
-            print("AQUI VA LA FUNCION DE mostrar listado de usuarios")
-            #la usaremos asi: mostrar_lista() y se mostrara con print el listado completo
+            print("lista de usuarios vale: ", lista_usuarios)
         case 5:
             print("- SALIENDO...")
 
